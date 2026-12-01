@@ -56,6 +56,19 @@
 <p class="hire">The lab has open positions for interns, MS/PhD students, PhD students, postdocs, and research scientists. <a href="i_apply.html">Apply</a>.</p>
 <hr class="news-rule">
 
+<h3>November 29, 2026</h3>
+
+<h2>New Paper</h2>
+
+<span class="important">New paper out:</span>
+<a href="https://arxiv.org/abs/2611.39762">"Broximal Gradient Descent: A Generalization Beyond the Constraints"</a> - joint work with <a href="https://qianxunk.github.io">Xun Qian</a>.
+<br>
+<br>
+
+We consider composite optimization problems of the form min<sub><i>x</i></sub> <i>F</i>(<i>x</i>) := <i>f</i>(<i>x</i>) + <i>g</i>(<i>x</i>), where <i>f</i> is differentiable and <i>g</i> is a proper, closed, convex function that may encode a nonsmooth regularizer, a constraint, or both. We propose Broximal Gradient Descent (BGD), which minimizes the first-order model of <i>f</i> plus <i>g</i> over a Euclidean ball around the current iterate, so that the radius of the ball plays the role of the stepsize. BGD extends the recently proposed BroxGD from constrained to composite problems, and contains proximal gradient descent with any stepsize as a special case, but not conversely. Our analysis rests on two master theorems: one describing a single step of the method under a condition that requires neither convexity nor smoothness of <i>f</i>, and one characterizing the radii for which this condition holds. From these we derive convergence rates: <i>O</i>(1/<i>K</i>) for convex <i>L</i>-smooth <i>f</i>, <i>O</i>(1/&radic;<i>K</i>) for convex <i>F</i> with bounded subgradients, linear rates for strongly convex <i>f</i> and under a proximal Polyak-Łojasiewicz condition, and an <i>O</i>(1/<i>K</i>) rate for the squared gradient-mapping norm in the nonconvex smooth case, each with an idealized radius rule and an implementable one that does not require the solution. We also propose a rule that halves the radius whenever the objective has not decreased enough; it uses objective values only and attains the rates of the smooth cases without any problem constant. Experiments on LASSO, elastic net, and a box-constrained neural network show that BGD with an adaptive or a halving radius rule needs fewer matrix-vector products or network passes than proximal gradient descent with line search on most instances, at the price of a scalar search with about a dozen proximal evaluations per iteration.
+
+<hr class="news-rule">
+
 <h3>November 24, 2026</h3>
 
 <h2>New Paper</h2>
