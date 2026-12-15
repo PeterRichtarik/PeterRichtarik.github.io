@@ -68,6 +68,19 @@ Rankings like this are only a rough snapshot, and the credit belongs to them: th
 
 <hr class="news-rule">
 
+<h3>December 13, 2026</h3>
+
+<h2>New Paper</h2>
+
+<span class="important">New paper out:</span>
+<a href="https://arxiv.org/abs/2612.20602">"From Frank-Wolfe to Projected-Vertex Descent"</a> - joint work with <a href="https://hanminlli.github.io">Hanmin Li</a> and <a href="https://lcondat.github.io">Laurent Condat</a>.
+<br>
+<br>
+
+Frank-Wolfe provides a simple way to optimize over a convex hull without projecting onto the constraint set, yet it can require many iterations even for well-conditioned objectives. Its interpretation as an approximation to Broximal Gradient Descent suggests improving the local feasible region used to choose an update. Building on this idea, we introduce Projected-Vertex Descent (PVD) for smooth convex optimization over the convex hull of explicitly available points. At each iteration, the method projects these points onto a norm ball and selects a projected endpoint minimizing the linear model. The radius is chosen by maximizing a guaranteed objective decrease, which can be computed together with the endpoint in a single scan. Our analysis connects the resulting progress to the geometry of points representing the solution, refining earlier solution-geometry bounds to obtain an <i>O</i>(1/<i>k</i>) rate in any norm without dependence on the global diameter. Under strong convexity, projected-hull coverage yields linear convergence, both when the minimizer is supplied and when supplied points adequately surround it. In the supplied-minimizer case, on a constructed simplex family, PVD reaches a prescribed accuracy in <i>O</i>(log <i>d</i>) updates while ordinary Frank-Wolfe requires at least <i>d</i>, even with exact line search. The dependence on solution geometry is essential: matching examples exhibit sublinear convergence, and further counterexamples show that radius selection alone cannot always restore a linear rate. Numerical comparisons on the constructed examples and regularized experimental design problems examine how these theoretical advantages translate into observed performance.
+
+<hr class="news-rule">
+
 <h3>December 11, 2026</h3>
 
 <h2>Invited talk at the CODEC-FM workshop</h2>
