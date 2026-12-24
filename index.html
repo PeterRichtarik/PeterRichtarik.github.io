@@ -56,6 +56,19 @@
 <p class="hire">The lab has open positions for interns, MS/PhD students, PhD students, postdocs, and research scientists. <a href="i_apply.html">Apply</a>.</p>
 <hr class="news-rule">
 
+<h3>December 23, 2026</h3>
+
+<h2>New Paper</h2>
+
+<span class="important">New paper out:</span>
+<a href="https://arxiv.org/abs/2612.38597">"Regularized Newton Method with Compressed Hessians and a Global <i>O</i>(<i>k</i><sup>-2</sup>) Convergence Rate"</a> - joint work with <a href="https://www.um6p.ma/index.php/en/node/6702">El Houcine Bergou</a>, <a href="https://imadki.github.io/">Imad Kissami</a>, and <a href="https://www.or.mist.i.u-tokyo.ac.jp/takeda/">Akiko Takeda</a>.
+<br>
+<br>
+
+We propose a distributed regularized Newton method that tracks local Hessians through compressed corrections and achieves a global objective convergence rate of <i>O</i>(<i>k</i><sup>-2</sup>). The method combines error feedback with a scalar-memory regularization rule: the regularization parameter is the maximum of a gradient-dependent value and a fixed fraction of its previous value. This rule maintains a bound on the Hessian tracking error relative to the regularization shift, even when the gradient norm drops sharply. For twice continuously differentiable convex objectives with Lipschitz continuous Hessians and a bounded initial level set, we establish an explicit finite-iteration objective bound without assuming strong convexity. The distributed analysis permits heterogeneous local Hessian Lipschitz constants and compressors satisfying a pathwise contraction condition. Each iteration communicates one compressed Hessian correction and an exact gradient per worker, and performs one shifted linear solve. We consider two variants: one uses the positive semidefinite projection of the aggregate Hessian estimate, while the other uses a diagonally shifted estimate and communicates one additional scalar error norm per worker. When the Hessian at the minimizer is positive definite, our approach converges locally Q-superlinearly. Numerical experiments demonstrate the practical benefits of our method and compare its performance with existing methods in the literature.
+
+<hr class="news-rule">
+
 <h3>December 21, 2026</h3>
 
 <h2>Papers accepted to ICLR 2027 and AAMAS 2027</h2>
