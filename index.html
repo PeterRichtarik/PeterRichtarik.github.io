@@ -77,7 +77,25 @@ Curvature descent is provably optimal in four senses over all steepest descent m
 Depending on <i>f</i>, the curvature norm may be &ell;<sub>2</sub>, &ell;<sub>1</sub>, &ell;<sub>&infin;</sub>, the spectral norm, or another norm. In fact, every norm is the curvature norm of some function (Theorem 2.4.1). The corresponding optimal steepest descent method for minimizing <i>f</i> may then be ordinary Euclidean gradient descent, greedy coordinate descent, sign descent, spectral descent, or some other method (Table 3.1). It is remarkable that one norm optimizes four things at once: the guaranteed one-step decrease, the bound on the smallest gradient for possibly nonconvex objectives, the objective-gap bound for convex objectives, and the condition number for strongly convex objectives.
 
 <br><br>
+<div style="text-align: center;"><a href="imgs/Curvature-Functions-Norms-and-Descent-fig2-4.png"><img loading="lazy" decoding="async" src="imgs/Curvature-Functions-Norms-and-Descent-fig2-4.png" width="1538" height="1376" alt="Figure 2.4 of the monograph: nine convex objectives and their curvature balls" style="max-width: 680px; width: 100%; height: auto; border: 1px solid #ddd;"></a></div>
+
+<br><br>
+Figure 2.4 of the book shows nine convex objectives on the plane and their curvature balls. Each panel draws the level curves of one objective together with its curvature unit ball, placed at the same center <i>p</i> = (0.65, 0.32) and drawn at the same scale. The shape of the ball shows in which directions the objective curves more and in which it curves less. The balls take quite different forms: disks, a long thin ellipse, hexagons and other shapes with curved sides. Panels A and C give identical disks even though their level curves are different, so different objectives can share the same curvature ball. In panels D, E and F, smooth objectives give curvature balls with corners.
+
+<br><br>
 The book is organized around four questions. Which step guarantees the largest decrease given the gradient and curvature? How fast can we minimize a function when its curvature norm is known? How can we exploit curvature when it is unknown or expensive to compute? Where should we measure curvature to obtain the fastest convergence? It develops curvature descent and its optimality among norms and steps, accelerated curvature descent and sharp oracle bounds, methods that compute or learn curvature from values and gradients, stochastic steepest descent, and anchored and localized curvature, including superlinear convergence. It also discusses connections with steepest descent in other norms, Broximal gradient descent, Frank-Wolfe and Gauss-Newton.
+
+<br><br>
+<div style="text-align: center;"><a href="imgs/Curvature-Functions-Norms-and-Descent-fig3-7.png"><img loading="lazy" decoding="async" src="imgs/Curvature-Functions-Norms-and-Descent-fig3-7.png" width="1574" height="822" alt="Figure 3.7 of the monograph: logistic regression in Example 3.6.1, curvature descent versus gradient descent" style="max-width: 760px; width: 100%; height: auto; border: 1px solid #ddd;"></a></div>
+
+<br><br>
+Figure 3.7 compares curvature descent and gradient descent on the logistic regression problem in Example 3.6.1, where the second feature has a large scale. Both paths start at the same point <i>x</i><sup>0</sup>. Curvature descent reaches an objective gap of at most 10<sup>&minus;6</sup> in 5 steps, while gradient descent needs 875 steps. The book explains that the large feature scale limits the gradient descent step in both coordinates, and that curvature descent removes this dependence. As a control, the book replaces the data matrix by the identity and keeps the same initial scores. The two updates then coincide at every iteration, and both methods reach this accuracy in five steps.
+
+<br><br>
+<div style="text-align: center;"><a href="imgs/Curvature-Functions-Norms-and-Descent-fig3-9.png"><img loading="lazy" decoding="async" src="imgs/Curvature-Functions-Norms-and-Descent-fig3-9.png" width="1560" height="1076" alt="Figure 3.9 of the monograph: four updates from the same gradient" style="max-width: 760px; width: 100%; height: auto; border: 1px solid #ddd;"></a></div>
+
+<br><br>
+Figure 3.9 compares four steepest descent steps from the same point and the same gradient, on the three-score loss in (3.6.9): greedy coordinate descent (the &ell;<sub>1</sub> norm), Euclidean gradient descent (the &ell;<sub>2</sub> norm), sign descent (the &ell;<sub>&infin;</sub> norm) and curvature descent (the curvature norm <i>N</i><sub><i>f</i></sub>). Panel (a) shows that one curvature step goes almost all the way to the minimum, and panel (b) enlarges the starting region 20 times to show the directions of all four steps. In one step, curvature descent guarantees a decrease of 97.97% of the initial objective gap and actually decreases it by 99.23%. The best of the other three methods decreases the gap by 6.51%. To reduce the objective gap to at most 1% of its initial value, curvature descent needs 1 step, while greedy coordinate descent, Euclidean gradient descent and sign descent need 107, 87 and 114 steps.
 
 
 <hr class="news-rule">
