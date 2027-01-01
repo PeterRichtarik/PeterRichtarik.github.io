@@ -58,6 +58,11 @@
 <p class="paper-search"><input type="search" id="paper-q" placeholder="Search title, author, algorithm, arXiv" autocomplete="off" spellcheck="false"></p>
 <details class="paper-filters">
   <summary>Filters</summary>
+  <p class="year-jump type-jump">
+  <a href="#type=all" data-type-filter="" class="is-active">All</a>
+  <a href="#type=papers" data-type-filter="papers">Papers</a>
+  <a href="#type=books" data-type-filter="books">Books</a>
+</p>
   <p class="year-jump">
   <a href="#year=all" data-year="" class="is-active">All</a>
   <a href="#year=2026" data-year="2026">2026</a>
@@ -133,14 +138,14 @@
 
 
 
-<div class="paper" data-topics="curvature first convex nonconvex acceleration adaptive stochastic broximal minimax">
+<div class="paper" data-topics="curvature first convex nonconvex acceleration adaptive stochastic broximal minimax" data-type="book">
 [344] Peter Richtárik<br>
 <b>Curvature functions, norms, and descent: the geometry of first-order optimization</b><br>
 Monograph, preliminary edition, version 1.68, 2026. <br>
 <a class="chip" href="curvature-descent.html">book page</a> <a class="chip" href="papers/Curvature-Functions-Norms-and-Descent.pdf">pdf</a> <br><span class="algorithms">Algorithms: <code>Curvature descent</code>, <code>Accelerated curvature descent</code>, <code>Anchored curvature descent</code>, <code>BroxGD</code></span><br><br>
 </div>
 
-<div class="paper" data-topics="riemann convex first stochastic">
+<div class="paper" data-topics="riemann convex first stochastic" data-type="book">
 [343] Peter Richtárik<br>
 <b>Convex optimization and the Riemann hypothesis</b><br>
 Monograph, preliminary edition, version 0.55, 2026 <br>

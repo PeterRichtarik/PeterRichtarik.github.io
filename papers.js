@@ -2,6 +2,7 @@
   var TOPIC_IDS = {federated:1, async:1, muon:1, llm:1, broximal:1, byzantine:1, first:1, second:1, zero:1, comparison:1, continual:1, riemann:1, curvature:1, stochastic:1, local:1, momentum:1, compressed:1, convex:1, nonconvex:1, "primal-dual":1, "coordinate-descent":1, "error-feedback":1, lora:1, agentic:1, pruning:1, quantization:1, compression:1, communication:1, adaptive:1, proximal:1, sketching:1, "variance-reduction":1, acceleration:1, decentralized:1, privacy:1, "linear-algebra":1, minimax:1};
   var currentTopics = [];
   var currentYear = "";
+  var currentType = "";
   var currentQuery = "";
   var yearReady = false;
 
@@ -26,8 +27,8 @@
 
   function parseHash() {
     var h = (location.hash || "").replace(/^#/, "");
-    var year = "", topics = [], q = "";
-    if (!h) return { year: "", topics: topics, q: q };
+    var year = "", topics = [], q = "", type = "";
+    if (!h) return { year: "", topics: topics, q: q, type: type };
     h.split("&").forEach(function (part) {
       var i = part.indexOf("=");
       if (i === -1) return;
@@ -35,6 +36,7 @@
       var v = decodeURIComponent(part.slice(i + 1));
       if (k === "year" && v && v !== "all") year = v;
       if (k === "q") q = v;
+      if (k === "type" && (v === "papers" || v === "books")) type = v;
       if (k === "topic") {
         v.split(",").forEach(function (raw) {
           var id = raw.toLowerCase().replace(/\+/g, " ").trim();
@@ -48,11 +50,12 @@
       if (y) known[y] = 1;
     });
     if (year && !known[year]) year = "";
-    return { year: year, topics: topics, q: q };
+    return { year: year, topics: topics, q: q, type: type };
   }
 
   function setHash() {
     var parts = [];
+    if (currentType) parts.push("type=" + encodeURIComponent(currentType));
     if (currentYear) parts.push("year=" + encodeURIComponent(currentYear));
     if (currentTopics.length) parts.push("topic=" + currentTopics.join(","));
     if (currentQuery) parts.push("q=" + encodeURIComponent(currentQuery));
@@ -65,9 +68,14 @@
 
   function applyFilters(updateHash) {
     assignPaperYears();
-    document.querySelectorAll(".year-jump a").forEach(function (a) {
+    document.querySelectorAll(".year-jump a[data-year]").forEach(function (a) {
       var y = a.getAttribute("data-year") || "";
       if (y === currentYear) a.classList.add("is-active");
+      else a.classList.remove("is-active");
+    });
+    document.querySelectorAll(".type-jump a[data-type-filter]").forEach(function (a) {
+      var type = a.getAttribute("data-type-filter") || "";
+      if (type === currentType) a.classList.add("is-active");
       else a.classList.remove("is-active");
     });
     document.querySelectorAll(".topic-jump a").forEach(function (a) {
@@ -91,7 +99,8 @@
       }
       var okYear = !currentYear || (p.getAttribute("data-year") || "") === currentYear;
       var okQuery = !qFold || fold(p.textContent).indexOf(qFold) !== -1;
-      p.hidden = !(okTopic && okYear && okQuery);
+      var okType = !currentType || (currentType === "books" ? p.getAttribute("data-type") === "book" : p.getAttribute("data-type") !== "book");
+      p.hidden = !(okTopic && okYear && okQuery && okType);
     });
     document.querySelectorAll("#content.papers h2[id^='y']").forEach(function (h2) {
       var vis = false;
@@ -110,7 +119,7 @@
       }
     });
     var box = document.querySelector("details.paper-filters");
-    if (box && (currentTopics.length || currentYear)) box.open = true;
+    if (box && (currentTopics.length || currentYear || currentType)) box.open = true;
     var inp = document.getElementById("paper-q");
     if (inp && inp.value !== currentQuery) inp.value = currentQuery;
     if (updateHash) setHash();
@@ -119,7 +128,12 @@
   function onFilterClick(ev) {
     var yearA = ev.target.closest(".year-jump a[data-year]");
     var topicA = ev.target.closest(".topic-jump a[data-topic]");
-    if (!yearA && !topicA) return;
+    var typeA = ev.target.closest(".type-jump a[data-type-filter]");
+    if (!yearA && !topicA && !typeA) return;
+    if (typeA) {
+      var type = typeA.getAttribute("data-type-filter") || "";
+      currentType = (type && type === currentType) ? "" : type;
+    }
     ev.preventDefault();
     if (yearA) {
       var y = yearA.getAttribute("data-year") || "";
@@ -347,6 +361,7 @@
   window.addEventListener("hashchange", function () {
     var parsed = parseHash();
     currentYear = parsed.year;
+    currentType = parsed.type;
     currentTopics = parsed.topics;
     currentQuery = parsed.q;
     applyFilters(false);
@@ -363,6 +378,7 @@
   addBibtexChips();
   var initial = parseHash();
   currentYear = initial.year;
+  currentType = initial.type;
   currentTopics = initial.topics;
   currentQuery = initial.q;
   applyFilters(false);
